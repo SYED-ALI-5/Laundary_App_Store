@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Confirmation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center p-5">
+                    <h1 class="display-4 text-success mb-4"><i class="bi bi-check-circle-fill"></i></h1>
+                    <h2 class="card-title mb-4">Booking Confirmed!</h2>
+                    <p class="lead mb-4">Thank you for your booking, <strong>{{ booking.full_name }}</strong>. We have received your request.</p>
+                    
+                    <div class="bg-light p-4 rounded text-start mb-4">
+                        <h5 class="border-bottom pb-2 mb-3">Booking Details</h5>
+                        <p class="mb-1"><strong>Booking ID:</strong> #{{ booking.id }}</p>
+                        <p class="mb-1"><strong>Service:</strong> {{ booking.service.title }}</p>
+                        <p class="mb-1"><strong>Pickup Date:</strong> {{ booking.pickup_date }} at {{ booking.pickup_time }}</p>
+                        <p class="mb-1"><strong>Status:</strong> <span class="badge bg-info text-dark">{{ booking.get_status_display }}</span></p>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="{% url 'booking:order_tracking' booking.id %}" class="btn btn-primary px-4 me-md-2">Track Order</a>
+                        <a href="{% url 'home:home' %}" class="btn btn-outline-secondary px-4"><i class="bi bi-house-door-fill"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

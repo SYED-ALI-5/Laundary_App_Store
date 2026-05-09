@@ -1,0 +1,515 @@
+/* ----------------------------------------
+   HOME PAGE - Hero Section & Service Cards
+---------------------------------------- */
+.hero-section {
+  background-color: #f8faff;
+  padding: 4rem 1rem;
+  border-radius: 12px;
+}
+
+.hero-section .hero-title {
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: #0c1a2a;
+}
+
+.hero-section .hero-subtitle {
+  font-size: 1.05rem;
+  color: #555;
+}
+
+.hero-section img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.hero-section img:hover {
+  transform: scale(1.03);
+}
+
+.btn-group-equal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.equal-btn {
+  width: 100%;
+  max-width: 480px;
+  min-width: 200px;
+  padding: 0.8rem 1.2rem;
+  font-weight: 600;
+  border-radius: 8px;
+  text-align: center;
+  transition: all 0.3s ease-in-out;
+}
+
+.hero-section .btn-outline-primary {
+  border-width: 2px;
+  padding: 0.75rem 1rem;
+}
+
+.hero-section .btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+.services-hero {
+  background: #f5f8ff;
+  padding: 2rem 0;
+  border-bottom: 1px solid #e1e1e1;
+}
+
+.services-hero h2 {
+  font-size: 2rem;
+  color: #0c1a2a;
+}
+
+.services-hero p {
+  font-size: 1rem;
+}
+
+.service-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  transition: 0.3s ease-in-out;
+  text-align: center;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+}
+
+.service-img {
+  background-color: #fff;
+  padding: 8px;
+  border-radius: 12px;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.express-delivery-img {
+  object-fit: contain;
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  width: 100%;
+  height: 180px;
+  filter: brightness(1.05);
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .express-delivery-img {
+  transform: scale(1.05);
+}
+
+.service-price {
+  color: #0046BE;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* ----------------------------------------
+   BOOKING PAGE - Form & Card Styling
+---------------------------------------- */
+.booking-form-card {
+  border-radius: 12px;
+  border: none;
+  background-color: #fff;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.booking-form-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.1);
+}
+
+.booking-form-card label {
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.booking-form-card input,
+.booking-form-card textarea,
+.booking-form-card select {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.booking-form-card input:focus,
+.booking-form-card textarea:focus,
+.booking-form-card select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+  outline: none;
+}
+
+.booking-form-card textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.booking-form-submit {
+  background-color: #0d6efd;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+}
+
+.booking-form-submit:hover {
+  background-color: #0b5ed7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* ----------------------------------------
+   CONTACT PAGE - Two-Column Layout
+---------------------------------------- */
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+}
+
+.contact-form {
+  flex: 1 1 55%;
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease;
+}
+
+.contact-form:hover {
+  transform: translateY(-2px);
+}
+
+.contact-form form label {
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.contact-form form input,
+.contact-form form textarea {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact-form form input:focus,
+.contact-form form textarea:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+  outline: none;
+}
+
+.contact-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.contact-form-submit {
+  background: linear-gradient(90deg, #0d6efd, #2563eb);
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: 600;
+  width: 100%;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  color: #fff;
+}
+
+.contact-form-submit:hover {
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(13, 110, 253, 0.3);
+}
+
+.office-info {
+  flex: 1 1 40%;
+  background: #f0f4ff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.office-info h5,
+.office-info h6 {
+  color: #0d6efd;
+  font-weight: 700;
+}
+
+.office-info p {
+  color: #333;
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+}
+
+/* ----------------------------------------
+   CART PAGE - Table & Item Styling
+---------------------------------------- */
+.cart-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.cart-table thead th {
+  background-color: #f5f8ff;
+  color: #0c1a2a;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-bottom: 2px solid #e1e1e1;
+}
+
+.cart-table > tbody > tr > td {
+  padding: 16px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.cart-table > tbody > tr:last-child > td {
+  border-bottom: none;
+}
+
+.cart-table > tbody > tr:hover {
+  background-color: #f8faff;
+}
+
+.cart-quantity-input {
+  width: 70px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  text-align: center;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cart-quantity-input:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+  outline: none;
+}
+
+.cart-total-amount {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0c1a2a;
+}
+
+.cart-empty-message {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.cart-empty-message p {
+  font-size: 1.1rem;
+  color: #6c757d;
+  margin-bottom: 1rem;
+}
+
+/* ----------------------------------------
+   BOOKING HISTORY & TRACKING
+---------------------------------------- */
+.booking-history-card {
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.booking-history-card .card-header {
+  border-bottom: none;
+}
+
+.booking-history-table thead th {
+  background-color: #f5f8ff;
+  color: #0c1a2a;
+  font-weight: 600;
+  border-bottom: 2px solid #e1e1e1;
+}
+
+.booking-history-table > tbody > tr > td {
+  padding: 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.booking-history-table > tbody > tr:hover {
+  background-color: #f8faff;
+}
+
+/* ----------------------------------------
+   SUCCESS / ALERT MESSAGES
+---------------------------------------- */
+.custom-alert {
+  border-radius: 10px;
+  font-weight: 500;
+  padding: 12px;
+}
+
+.custom-alert-success {
+  background-color: #d1e7dd;
+  border-color: #badbcc;
+  color: #0f5132;
+}
+
+/* ----------------------------------------
+   RESPONSIVE - HOME PAGE
+---------------------------------------- */
+@media (max-width: 992px) {
+  .hero-section {
+    text-align: center;
+  }
+
+  .hero-section .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .hero-section .equal-btn {
+    width: 100%;
+  }
+
+  .services-hero {
+    padding: 3rem 1rem;
+  }
+
+  .service-img {
+    height: 150px;
+  }
+
+  .service-card {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 2.5rem 1rem;
+  }
+
+  .hero-section .hero-title {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-section {
+    padding: 3rem 1rem;
+  }
+
+  .hero-section .hero-title {
+    font-size: 1.5rem;
+  }
+
+  .btn-group-equal {
+    flex-direction: column;
+  }
+
+  .equal-btn {
+    max-width: 100%;
+  }
+}
+
+/* ----------------------------------------
+   RESPONSIVE - CONTACT PAGE
+---------------------------------------- */
+@media (max-width: 992px) {
+  .contact-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-form,
+  .office-info {
+    width: 100%;
+  }
+
+  .office-info {
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-form,
+  .office-info {
+    padding: 1.5rem;
+  }
+
+  .contact-form form input,
+  .contact-form form textarea {
+    font-size: 0.9rem;
+  }
+
+  .contact-form-submit {
+    font-size: 0.9rem;
+  }
+}
+
+/* ----------------------------------------
+   RESPONSIVE - BOOKING PAGE
+---------------------------------------- */
+@media (max-width: 768px) {
+  .booking-form-card {
+    padding: 1.5rem;
+  }
+
+  .booking-form-card input,
+  .booking-form-card textarea,
+  .booking-form-card select {
+    font-size: 0.9rem;
+  }
+}
+
+/* ----------------------------------------
+   RESPONSIVE - CART PAGE
+---------------------------------------- */
+@media (max-width: 768px) {
+  .cart-table thead th,
+  .cart-table tbody td {
+    padding: 10px 8px;
+    font-size: 0.875rem;
+  }
+
+  .cart-quantity-input {
+    width: 60px;
+  }
+}
+
+@media (max-width: 576px) {
+  .cart-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .cart-total-amount {
+    font-size: 1.1rem;
+  }
+}

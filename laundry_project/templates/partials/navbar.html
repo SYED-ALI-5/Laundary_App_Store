@@ -1,0 +1,100 @@
+<nav
+  class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top w-100"
+>
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-bold text-primary" href="{% url 'home:home' %}">
+      Laundry<span class="text-dark">App</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'home:home' %}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'services:services' %}">Services</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'pricing:pricing' %}">Pricing</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'booking:booking' %}">Booking</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'contact:contact' %}">Contact</a>
+        </li>
+
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link position-relative" href="{% url 'cart:cart' %}">
+            <i class="bi bi-cart"></i> Cart
+            {% if cart_item_count > 0 %}
+            <span class="position-absolute top-10 start-100 translate-middle badge rounded-pill bg-danger">
+              {{ cart_item_count }}
+              <span class="visually-hidden">items in cart</span>
+            </span>
+            {% endif %}
+          </a>
+        </li>
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+          >
+            {{ user.username }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end logout-menu">
+            {% if user.is_staff or user.is_superuser %}
+            <li>
+              <a
+                class="dropdown-item"
+                href="{% url 'admin:dashboard_home' %}"
+              >
+                Dashboard
+              </a>
+            </li>
+            {% endif %}
+            <li>
+              <a
+                class="dropdown-item"
+                href="{% url 'accounts:dashboard' %}"
+              >
+                Profile
+              </a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a
+                class="dropdown-item logout-btn"
+                href="{% url 'accounts:logout' %}"
+              >
+                Logout
+              </a>
+            </li>
+          </ul>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'accounts:register' %}">Register</a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div style="height: 80px"></div>

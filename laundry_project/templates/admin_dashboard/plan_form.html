@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}{% if plan %}Edit Plan{% else %}Add New Plan{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0">{% if plan %}Edit Plan{% else %}Add New Plan{% endif %}</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        {% csrf_token %}
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        
+                        <div class="mb-3">
+                            <label for="id_name" class="form-label">Plan Name</label>
+                            <input type="text" name="name" id="id_name" class="form-control" value="{{ plan.name|default:'' }}" required>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_billing_cycle" class="form-label">Billing Cycle</label>
+                                <select name="billing_cycle" id="id_billing_cycle" class="form-select">
+                                    <option value="monthly" {% if plan.billing_cycle == 'monthly' %}selected{% endif %}>Monthly</option>
+                                    <option value="yearly" {% if plan.billing_cycle == 'yearly' %}selected{% endif %}>Yearly</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_price" class="form-label">Price ($)</label>
+                                <input type="number" name="price" id="id_price" class="form-control" step="0.01" value="{{ plan.price|default:'' }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_bag_limit" class="form-label">Bag Limit</label>
+                                <input type="number" name="bag_limit" id="id_bag_limit" class="form-control" value="{{ plan.bag_limit|default:'' }}" required>
+                                <small class="text-muted">Number of bags allowed per cycle</small>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_sort_order" class="form-label">Display Order</label>
+                                <input type="number" name="sort_order" id="id_sort_order" class="form-control" value="{{ plan.sort_order|default:0 }}">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="id_features" class="form-label">Features (one per line)</label>
+                            <textarea name="features" id="id_features" class="form-control" rows="5" placeholder="Free pickup&#10;Free delivery&#10;Discounted rates">{{ features_text|default:'' }}</textarea>
+                            <small class="text-muted">Enter each feature on a new line</small>
+                        </div>
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" name="is_active" id="id_is_active" class="form-check-input" {% if plan.is_active %}checked{% endif %}>
+                            <label for="id_is_active" class="form-check-label">Active</label>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'admin:admin_plans' %}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">{% if plan %}Update Plan{% else %}Create Plan{% endif %}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

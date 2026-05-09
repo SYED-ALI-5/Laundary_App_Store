@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}{{ service.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'services:services' %}">Services</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ service.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            {% if service.image %}
+                <img src="{{ service.image.url }}" class="img-fluid rounded shadow" alt="{{ service.title }}">
+            {% else %}
+                <div class="bg-light rounded shadow d-flex align-items-center justify-content-center" style="height: 400px;">
+                    <i class="bi bi-image text-muted" style="font-size: 5rem;"></i>
+                </div>
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <h1 class="mb-3">{{ service.title }}</h1>
+            
+            {% if service.category %}
+                <span class="badge bg-secondary mb-3 fs-6">{{ service.category }}</span>
+            {% endif %}
+            
+            <h2 class="text-primary mb-4">${{ service.base_price }} <small class="text-muted fs-6">/ {{ service.unit }}</small></h2>
+            {% if service.price_type == 'per_weight' %}
+            <span class="badge bg-info mb-3">Pricing per kg</span>
+            {% elif service.price_type == 'per_hour' %}
+            <span class="badge bg-warning mb-3">Pricing per hour</span>
+            {% endif %}
+            
+            <div class="mb-4">
+                <h5>Description</h5>
+                <p class="lead text-muted">{{ service.description }}</p>
+            </div>
+
+            <div class="card bg-light border-0">
+                <div class="card-body">
+                    <form method="POST" action="{% url 'cart:add_to_cart' service.id %}" class="d-flex align-items-center">
+                        {% csrf_token %}
+                        <div class="me-3">
+                            <label for="quantity" class="form-label mb-0">
+                                {% if service.price_type == 'per_weight' %}Weight (kg):{% else %}Quantity:{% endif %}
+                            </label>
+                        </div>
+                        <div class="me-3" style="width: 100px;">
+                            {% if service.price_type == 'per_weight' %}
+                            <input type="number" id="quantity" name="weight" class="form-control" value="{{ service.min_quantity }}" min="{{ service.min_quantity }}" step="0.1">
+                            {% else %}
+                            <input type="number" id="quantity" name="quantity" class="form-control" value="1" min="1">
+                            {% endif %}
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg flex-grow-1"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+{% endblock %}

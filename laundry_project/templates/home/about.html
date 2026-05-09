@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6">
+            <h1 class="display-4 fw-bold">About Laundry App Store UK</h1>
+            <p class="lead mt-4 text-muted">
+                We are a dedicated team committed to providing top-notch laundry and dry cleaning services across the UK. 
+                Our mission is to save you time and hassle so you can focus on what matters most.
+            </p>
+            <p>
+                From everyday wash and fold to specialized dry cleaning and stain removal, our state-of-the-art facilities 
+                and experienced professionals ensure your garments receive the best care possible.
+            </p>
+        </div>
+        <div class="col-md-6 text-center">
+            <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Laundry Service" class="img-fluid rounded shadow">
+        </div>
+    </div>
+
+    <div class="row text-center mt-5">
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-light rounded shadow-sm">
+                <i class="bi bi-clock-history fs-1 text-primary mb-3"></i>
+                <h4>Fast Turnaround</h4>
+                <p class="text-muted">Get your fresh clothes back in as little as 24-48 hours depending on the service.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-light rounded shadow-sm">
+                <i class="bi bi-shield-check fs-1 text-primary mb-3"></i>
+                <h4>Premium Quality</h4>
+                <p class="text-muted">We use eco-friendly detergents and careful processes to protect your garments.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-light rounded shadow-sm">
+                <i class="bi bi-truck fs-1 text-primary mb-3"></i>
+                <h4>Free Pickup & Delivery</h4>
+                <p class="text-muted">Schedule a collection from your home or office, and we'll deliver it back to your door.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

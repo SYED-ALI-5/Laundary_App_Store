@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Subscription Successful | Laundry App{% endblock %}
+
+{% block content %}
+<section class="py-5 text-center">
+  <div class="container">
+    <div class="alert alert-success">
+      <h2 class="mb-3">🎉 Subscription Successful!</h2>
+      <p class="mb-2">You are now subscribed to the <strong>{{ plan_name }}</strong> plan.</p>
+      <p class="mb-2">Bag limit: <strong>{{ bag_limit }} bags</strong> per cycle</p>
+      <p class="mb-0">Valid until: <strong>{{ end_date }}</strong></p>
+    </div>
+    
+    <p class="text-muted">Payment ID: {{ payment_id }}</p>
+    
+    <a href="{% url 'cart:cart' %}" class="btn btn-primary">Go to Cart</a>
+    <a href="{% url 'home:home' %}" class="btn btn-outline-secondary">Home</a>
+  </div>
+</section>
+{% endblock %}

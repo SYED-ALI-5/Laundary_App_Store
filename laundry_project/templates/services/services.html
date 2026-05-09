@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Our Services{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-4">
+            <h2>Our Services</h2>
+        </div>
+        <div class="col-md-8">
+            <form method="GET" action="{% url 'services:services' %}" class="d-flex w-100">
+                <select name="category" class="form-select me-2" style="max-width: 200px;">
+                    <option value="">All Categories</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat }}" {% if request.GET.category == cat %}selected{% endif %}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+                <div class="input-group">
+                    <input type="text" name="search" class="form-control" placeholder="Search services..." value="{{ request.GET.search|default:'' }}">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+                {% if request.GET.search or request.GET.category %}
+                    <a href="{% url 'services:services' %}" class="btn btn-outline-secondary ms-2 d-flex align-items-center justify-content-center" style="min-width: 80px;">Clear</a>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for service in services %}
+        <div class="col">
+            <div class="card h-100 shadow-sm border-0">
+                {% if service.image %}
+                <img src="{{ service.image.url }}" class="card-img-top" alt="{{ service.title }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="bi bi-image text-muted fs-1"></i>
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="card-title mb-0">{{ service.title }}</h5>
+                        <span class="badge bg-primary">${{ service.base_price }}<small>/{{ service.unit }}</small></span>
+                    </div>
+                    {% if service.category %}
+                        <small class="text-muted d-block mb-2"><i class="bi bi-tag"></i> {{ service.category }}</small>
+                    {% endif %}
+                    <p class="card-text text-muted">{{ service.description|truncatewords:20 }}</p>
+                </div>
+                <div class="card-footer bg-white border-0 pb-3 text-center">
+                    <div class="d-flex w-100">
+                        <a href="{% url 'services:service_detail' service.id %}" class="btn btn-outline-secondary w-50 rounded-end-0">View Details</a>
+                        <form method="POST" action="{% url 'cart:add_to_cart' service.id %}" class="w-50 m-0">
+                            {% csrf_token %}
+                            <input type="hidden" name="quantity" value="1">
+                            {% if service.price_type == 'per_weight' %}
+                            <div class="input-group input-group-sm">
+                                <input type="number" name="weight" value="{{ service.min_quantity }}" min="{{ service.min_quantity }}" step="0.1" class="form-control" placeholder="kg">
+                                <span class="input-group-text">kg</span>
+                            </div>
+                            {% endif %}
+                            <button type="submit" class="btn btn-primary w-100 h-100 rounded-start-0">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <h4 class="text-muted">No services found matching your criteria.</h4>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

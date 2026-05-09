@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}My Laundry Cart | LaundryApp{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container text-center">
+    <h3 class="fw-bold mb-4">
+      🧺 My Laundry Cart
+    </h3>
+
+    {% if active_subscription %}
+    <div class="alert alert-success mb-4">
+      <strong>Active Subscription:</strong> {{ active_subscription.plan.name }}
+      <br>
+      <small>{{ active_subscription.bags_remaining }} bags remaining until {{ active_subscription.end_date }}</small>
+    </div>
+    {% endif %}
+
+    {% if cart_items %}
+    <table class="table table-bordered align-middle text-center">
+      <thead class="table-primary">
+        <tr>
+          <th>Service</th>
+          <th>Quantity</th>
+          <th>Price ($)</th>
+          <th>Total ($)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in cart_items %}
+        <tr>
+          <td>{{ item.service.title }}</td>
+          <td>
+            <form action="{% url 'cart:update_quantity' item.id %}" method="post" class="d-inline">
+              {% csrf_token %}
+              {% if item.service.price_type == 'per_weight' %}
+                <input type="number" name="weight" value="{{ item.weight|default:item.service.min_quantity }}" min="{{ item.service.min_quantity }}" step="0.1"
+                       class="form-control form-control-sm d-inline text-center"
+                       style="width:80px;" placeholder="kg">
+                <small class="text-muted">kg</small>
+              {% else %}
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="1"
+                       class="form-control form-control-sm d-inline text-center"
+                       style="width:60px;">
+              {% endif %}
+              <button type="submit" class="btn btn-sm btn-success">Update</button>
+            </form>
+          </td>
+          <td>
+            ${{ item.service.base_price }}
+            <small class="text-muted">/ {{ item.service.unit }}</small>
+          </td>
+          <td>{{ item.subtotal|floatformat:2 }}</td>
+          <td>
+            <a href="{% url 'cart:remove_from_cart' item.id %}" class="btn btn-sm btn-danger">Remove</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="text-end mt-3">
+      <h5>Total Amount: ${{ total_price|floatformat:2 }}</h5>
+      <a href="{% url 'cart:checkout' %}" class="btn btn-success mt-2">Proceed to Checkout</a>
+    </div>
+
+    {% else %}
+    <p>Your cart is empty.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

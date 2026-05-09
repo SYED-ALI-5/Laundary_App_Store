@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Booking History{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Bookings</h2>
+        <a href="{% url 'booking:booking' %}" class="btn btn-primary">New Booking</a>
+    </div>
+        <a href="{% url 'accounts:dashboard' %}" class="btn btn-sm btn-light">Back to profile</a>
+
+    {% if bookings %}
+    <div class="table-responsive">
+        <table class="table table-hover shadow-sm align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Service</th>
+                    <th>Pickup Date</th>
+                    <th>Status</th>
+                    <th>Created On</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td>#{{ b.id }}</td>
+                    <td>{{ b.service.title }}</td>
+                    <td>{{ b.pickup_date|date:"M d, Y" }}</td>
+                    <td>
+                        <span class="badge {% if b.status == 'completed' %}bg-success{% elif b.status == 'cancelled' %}bg-danger{% elif b.status == 'in_progress' %}bg-warning text-dark{% else %}bg-info text-dark{% endif %}">
+                            {{ b.get_status_display }}
+                        </span>
+                    </td>
+                    <td>{{ b.created_at|date:"M d, Y" }}</td>
+                    <td>
+                        <a href="{% url 'booking:order_tracking' b.id %}" class="btn btn-sm btn-outline-primary">Track</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info py-4 text-center">
+        <h4>No bookings found!</h4>
+        <p class="mb-0">You haven't made any laundry bookings yet.</p>
+        <a href="{% url 'services:services' %}" class="btn btn-primary mt-3">Browse Services</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

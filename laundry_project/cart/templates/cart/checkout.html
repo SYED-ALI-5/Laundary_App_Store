@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Checkout | Laundry App{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h2 class="fw-bold mb-4 text-center">Checkout</h2>
+
+    {% if active_subscription %}
+    <div class="alert alert-success text-center mb-4">
+      <strong>Active Subscription:</strong> {{ active_subscription.plan.name }}
+      <br>
+      <small>{{ active_subscription.bags_remaining }} bags remaining this cycle</small>
+    </div>
+    {% endif %}
+
+    <div class="row">
+      <div class="col-md-8 mx-auto">
+        {% if cart_items %}
+        <div class="card mb-4">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Order Summary</h5>
+          </div>
+          <div class="card-body">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Quantity</th>
+                  <th class="text-end">Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in cart_items %}
+                <tr>
+                  <td>{{ item.service.title }}</td>
+                  <td>{{ item.get_display_quantity }}</td>
+                  <td class="text-end">${{ item.subtotal|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2"><strong>Subtotal</strong></td>
+                  <td class="text-end">${{ total|floatformat:2 }}</td>
+                </tr>
+                {% if active_subscription and subscription_discount > 0 %}
+                <tr class="text-success">
+                  <td colspan="2">Subscription Discount (10%)</td>
+                  <td class="text-end">-${{ subscription_discount|floatformat:2 }}</td>
+                </tr>
+                {% endif %}
+                <tr class="table-primary">
+                  <td colspan="2"><strong>Total to Pay</strong></td>
+                  <td class="text-end"><strong>${{ final_total|floatformat:2 }}</strong></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <form action="{% url 'cart:payment_form' %}" method="get" class="text-center">
+          <button type="submit" class="btn btn-primary btn-lg">Proceed to Payment</button>
+        </form>
+        {% else %}
+        <div class="alert alert-warning text-center">
+          Your cart is empty. Please <a href="{% url 'services:services' %}">add services</a> before checkout.
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

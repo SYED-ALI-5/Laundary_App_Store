@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Subscription Plans{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Subscription Plans</h2>
+        <div>
+            <a href="{% url 'admin:create_plan' %}" class="btn btn-primary">Add New Plan</a>
+            <a href="{% url 'admin:dashboard_home' %}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Billing Cycle</th>
+                            <th>Price</th>
+                            <th>Bag Limit</th>
+                            <th>Features</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for plan in plans %}
+                        <tr>
+                            <td>{{ plan.id }}</td>
+                            <td><strong>{{ plan.name }}</strong></td>
+                            <td>
+                                <span class="badge bg-{% if plan.billing_cycle == 'monthly' %}info{% else %}success{% endif %}">
+                                    {{ plan.get_billing_cycle_display }}
+                                </span>
+                            </td>
+                            <td>${{ plan.price }}</td>
+                            <td>{{ plan.bag_limit }} bags</td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#featuresModal{{ plan.id }}">
+                                    View ({{ plan.features|length }})
+                                </button>
+                                <div class="modal fade" id="featuresModal{{ plan.id }}" tabindex="-1">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">{{ plan.name }} - Features</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <ul class="list-group list-group-flush">
+                                                    {% for feature in plan.features %}
+                                                    <li class="list-group-item">
+                                                        <i class="bi bi-check-circle text-success"></i> {{ feature }}
+                                                    </li>
+                                                    {% empty %}
+                                                    <li class="list-group-item text-muted">No features defined</li>
+                                                    {% endfor %}
+                                                </ul>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                {% if plan.is_active %}
+                                <span class="badge bg-success">Active</span>
+                                {% else %}
+                                <span class="badge bg-secondary">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{% url 'admin:edit_plan' plan.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ plan.id }}">Delete</button>
+                                <div class="modal fade" id="deleteModal{{ plan.id }}" tabindex="-1">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">Confirm Delete</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                Are you sure you want to delete "{{ plan.name }}"?
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                <form method="POST" action="{% url 'admin:delete_plan' plan.id %}">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center py-4 text-muted">No subscription plans available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
